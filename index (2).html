@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thaanjiv Marketing – Mayiladuthurai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron:   #E8851A;
+      --turmeric:  #F5A623;
+      --deep:      #1A1412;
+      --brick:     #8B2500;
+      --cream:     #FDF6EC;
+      --muted:     #6B5C4E;
+      --border:    #E8D9C8;
+      --white:     #FFFFFF;
+      --green:     #2D6A4F;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--deep);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.3);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 64px;
+    }
+    .logo-mark {
+      width: 42px; height: 42px;
+      background: var(--saffron);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--white);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .brand-text p {
+      font-size: 11px;
+      color: var(--turmeric);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .header-search {
+      flex: 1;
+      max-width: 420px;
+      margin-left: auto;
+      position: relative;
+    }
+    .header-search input {
+      width: 100%;
+      padding: 9px 16px 9px 40px;
+      border-radius: 24px;
+      border: none;
+      background: rgba(255,255,255,.12);
+      color: var(--white);
+      font-size: 14px;
+      outline: none;
+      transition: background .2s;
+    }
+    .header-search input::placeholder { color: rgba(255,255,255,.5); }
+    .header-search input:focus { background: rgba(255,255,255,.2); }
+    .header-search svg {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; fill: rgba(255,255,255,.5);
+    }
+    .cart-btn {
+      position: relative;
+      background: var(--saffron);
+      border: none;
+      color: white;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background .2s;
+    }
+    .cart-btn:hover { background: var(--turmeric); }
+    .cart-btn svg { width: 20px; height: 20px; fill: white; }
+    .cart-count {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--brick);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      display: none;
+    }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: linear-gradient(135deg, var(--deep) 0%, #3A1F0A 100%);
+      color: var(--white);
+      padding: 56px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(232,133,26,.18) 0%, transparent 60%);
+    }
+    .hero-inner { position: relative; max-width: 700px; margin: auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232,133,26,.2);
+      border: 1px solid rgba(232,133,26,.4);
+      color: var(--turmeric);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero h2 span { color: var(--turmeric); }
+    .hero p {
+      font-size: 15px;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 28px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--saffron);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .hero-cta:hover { background: var(--turmeric); transform: translateY(-1px); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--saffron);
+      padding: 12px 20px;
+    }
+    .trust-bar-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      justify-content: center;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px;
+      color: white;
+      font-weight: 500;
+    }
+    .trust-item svg { width: 16px; height: 16px; fill: rgba(255,255,255,.85); }
+
+    /* ── MAIN LAYOUT ── */
+    .main {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {}
+    .sidebar-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .sidebar-title {
+      background: var(--deep);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 11px 16px;
+    }
+    .brand-list { padding: 8px 0; }
+    .brand-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      transition: background .15s, color .15s;
+      border-radius: 0;
+    }
+    .brand-item:hover { background: var(--cream); color: var(--deep); }
+    .brand-item.active { background: #FFF0DC; color: var(--saffron); font-weight: 600; }
+    .brand-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .brand-item.active .brand-dot { background: var(--saffron); }
+
+    /* ── PRODUCTS AREA ── */
+    .products-area {}
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .section-head h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--deep);
+    }
+    .product-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── PRODUCT GRID ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,.1);
+      transform: translateY(-2px);
+    }
+    .product-img-wrap {
+      width: 100%; height: 170px;
+      background: #f9f5f0;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-img-wrap img { width:100%; height:100%; object-fit:contain; padding:12px; }
+    .ai-loading {
+      display:flex; flex-direction:column; align-items:center;
+      justify-content:center; gap:6px; width:100%; height:100%;
+      background:linear-gradient(135deg,#f0e8d8,#e8d8c0);
+    }
+    .spinner {
+      width:22px; height:22px;
+      border:2px solid rgba(232,133,26,.3);
+      border-top-color:#E8851A;
+      border-radius:50%;
+      animation:spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .ai-loading small { font-size:10px; color:#6B5C4E; }
+    .ai-badge {
+      position:absolute; bottom:4px; right:4px;
+      background:rgba(232,133,26,.9); color:white;
+      font-size:9px; padding:2px 6px; border-radius:4px; font-weight:700;
+    }
+    .product-info { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+    .product-brand {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--saffron);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .product-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--deep);
+      line-height: 1.35;
+      flex: 1;
+      margin-bottom: 8px;
+    }
+    .product-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px;
+    }
+    .product-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .product-unit {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .add-btn {
+      background: var(--saffron);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .add-btn:hover { background: var(--brick); }
+    .add-btn.added { background: var(--green); }
+
+    /* ── CART DRAWER ── */
+    .overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 200;
+    }
+    .overlay.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: -400px;
+      width: 380px;
+      height: 100vh;
+      background: white;
+      z-index: 300;
+      display: flex; flex-direction: column;
+      transition: right .3s ease;
+      box-shadow: -4px 0 24px rgba(0,0,0,.15);
+    }
+    .cart-drawer.open { right: 0; }
+    .cart-head {
+      background: var(--deep);
+      color: white;
+      padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-head h3 { font-family: 'Playfair Display', serif; font-size: 18px; }
+    .close-cart {
+      background: none; border: none;
+      color: white; cursor: pointer;
+      font-size: 22px; line-height: 1;
+    }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px; }
+    .cart-empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .cart-empty svg { width: 48px; height: 48px; fill: var(--border); margin-bottom: 12px; }
+    .cart-item {
+      display: flex; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item-name { font-size: 13px; font-weight: 600; color: var(--deep); }
+    .cart-item-price { font-size: 13px; color: var(--green); font-weight: 700; margin-top: 2px; }
+    .cart-item-qty {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 6px;
+    }
+    .qty-btn {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .1s;
+    }
+    .qty-btn:hover { background: var(--cream); }
+    .qty-val { font-size: 13px; font-weight: 600; min-width: 18px; text-align: center; }
+    .cart-footer { padding: 16px 20px; border-top: 1px solid var(--border); }
+    .cart-total {
+      display: flex; justify-content: space-between;
+      font-size: 16px; font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .whatsapp-order {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+      text-decoration: none;
+    }
+    .whatsapp-order:hover { background: #1aab52; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      color: rgba(255,255,255,.6);
+      padding: 36px 20px;
+      margin-top: 56px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 32px;
+    }
+    .footer-col h4 {
+      color: var(--turmeric);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col a {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(255,255,255,.55);
+      display: block;
+      text-decoration: none;
+    }
+    .footer-col a:hover { color: var(--turmeric); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: 12px;
+      text-align: center;
+    }
+    .gstin { font-size: 11px; color: rgba(255,255,255,.3); margin-top: 4px; }
+
+    /* ── LOAD MORE ── */
+    .load-more-wrap { text-align: center; margin-top: 32px; }
+    .load-more {
+      background: white;
+      border: 2px solid var(--saffron);
+      color: var(--saffron);
+      padding: 11px 32px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .load-more:hover { background: var(--saffron); color: white; }
+
+    @media(max-width: 768px) {
+      .main { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .cart-drawer { width: 100%; right: -100%; }
+      .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-mark">T</div>
+    <div class="brand-text">
+      <h1>Thaanjiv Marketing</h1>
+      <p>Mayiladuthurai · Est. Wholesale</p>
+    </div>
+    <div class="header-search">
+      <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      <input type="text" id="searchInput" placeholder="Search products…" oninput="filterProducts()"/>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Mayiladuthurai's Trusted Distributor</span>
+    <h2>Quality Brands,<br><span>Wholesale Prices</span></h2>
+    <p>Toothpastes, spices, soaps, snacks & more — all from trusted Indian brands, delivered to your door.</p>
+    <a href="#products" class="hero-cta">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Browse Products
+    </a>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Verified GST Business</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg> Order via WhatsApp</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> 992/2, Thirumanchana Veethi</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg> 30+ Brands In Stock</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-box">
+      <div class="sidebar-title">Filter by Brand</div>
+      <div class="brand-list" id="brandList"></div>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <section class="products-area" id="products">
+    <div class="section-head">
+      <h3>All Products</h3>
+      <span class="product-count" id="productCount"></span>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+      <button class="load-more" onclick="loadMore()">Load More Products</button>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Thaanjiv Marketing</h4>
+      <p>Your trusted wholesale distributor in Mayiladuthurai for FMCG, household, and grocery products.</p>
+      <p class="gstin">GSTIN: 33MLOPK8969D1ZB</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>992/2 993, Thirumanchana Veethi</p>
+      <p>Mayiladuthurai, Tamil Nadu</p>
+      <a href="mailto:thaanjivmarketing2@gmail.com">thaanjivmarketing2@gmail.com</a>
+    </div>
+    <div class="footer-col">
+      <h4>Brands We Carry</h4>
+      <p>Anchor · Darling · Ariel · Campco</p>
+      <p>Comfort · Tide · RIN · Sunsilk</p>
+      <p>Vicks · Gillette · Pampers · Whisper</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Thaanjiv Marketing. All rights reserved.</div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Order</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      <p>Your cart is empty.<br>Add products to place an order!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <a class="whatsapp-order" id="whatsappBtn" href="#" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order via WhatsApp
+    </a>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const products = [
+  { id:1,  name:"Agarpatthi Rs. 5",              brand:"KS Agarpatthi", price:35,     unit:"Box",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.3746566d063dabf./17f505ec791d._374_216.jpg?v=1776344214136" },
+  { id:2,  name:"Anchor kids 6pcs MRP ₹25",      brand:"Anchor",        price:90,     unit:"Roll", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.18463091c815b107/17f505ec791d._184_237.jpg?v=1777206585282" },
+  { id:3,  name:"Anchor Diamond TB 34 pcs",       brand:"Anchor",        price:13.40,  unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.4153c5d368e8be47/17f505ec791d._415_239.jpg?v=1777208454689" },
+  { id:4,  name:"Anchor Dyna Set Soap (₹30)",     brand:"Anchor",        price:26,     unit:"Bundle", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.1875743d04245177/17f505ec791d._187_243.jpg?v=1777213935210" },
+  { id:5,  name:"Anchor Dyna Soap 1 pcs (₹40)",   brand:"Anchor",        price:35,     unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.18875da9b9638e28/17f505ec791d._188_120.jpg?v=1777214113556" },
+  { id:6,  name:"Anchor Jungle Kids Jnr 6up",     brand:"Anchor",        price:15.52,  unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.41710ec5093449a8/17f505ec791d._417_240.jpg?v=1777209762527" },
+  { id:7,  name:"Anchor Red 200 gm Paste",         brand:"Anchor",        price:92,     unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.306b6ec6e6a4ca90/17f505ec791d._306_125.jpg?v=1776340135004" },
+  { id:8,  name:"Anchor Red ₹20",                 brand:"Anchor",        price:105,    unit:"Roll", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.2457a22e48e3e7.e/17f505ec791d._245_124.jpg?v=1776340109363" },
+  { id:9,  name:"Anchor Clove Paste 175gm",        brand:"Anchor",        price:65,     unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.28188f1c8cfeffd7/17f505ec791d._281_238.jpg?v=1777206741384" },
+  { id:10, name:"Anchor Clove Paste (₹10)",        brand:"Anchor",        price:196.80, unit:"Bundle", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.1784c7ec4492c307/17f505ec791d._178_241.jpg?v=1777212378893" },
+  { id:11, name:"Anchor Pro Clean 2+1 (₹70)",      brand:"Anchor",        price:240,    unit:"Box",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.2754f902db5bb7ff/17f505ec791d._275_253.jpg?v=1777215538201" },
+  { id:12, name:"Anchor Red ₹10",                 brand:"Anchor",        price:90,     unit:"Roll", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.17911070c64dc757/17f505ec791d._179_129.jpg?v=1776340216017" },
+  { id:13, name:"Anchor Sprins 6pcs ₹240",         brand:"Anchor",        price:162,    unit:"Roll", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.1869ba06d5f26160/17f505ec791d._186_127.jpg?v=1776340150577" },
+  { id:14, name:"Anchor White Paste 100gm",         brand:"Anchor",        price:48,     unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.2824cecf9b4d13a8/17f505ec791d._282_130.jpg?v=1776340237742" },
+  { id:15, name:"Anchor White Paste ₹20",           brand:"Anchor",        price:16,     unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.180da3f9b5dcfc37/17f505ec791d._180_128.jpg?v=1776340171271" },
+  { id:16, name:"Anchor Power Plexy ₹17 (11+2)",   brand:"Anchor",        price:120,    unit:"Roll", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.18312a93f8ab8538/17f505ec791d._183_252.jpg?v=1777215401018" },
+  { id:17, name:"Anchor Diamond Hard Brush 12+2",  brand:"Anchor",        price:510,    unit:"Box",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.276108bcdcbce8af/17f505ec791d._276_118.jpg?v=1777212847188" },
+  { id:18, name:"Anchor Power Plexy ₹20 (11+2)",   brand:"Anchor",        price:114.29, unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.416d1836d7de678./17f505ec791d._416_251.jpg?v=1777215135734" },
+  { id:19, name:"Anchor Sensitive Brush ₹30",       brand:"Anchor",        price:100,    unit:"Pcs",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.299124d855577628/17f505ec791d._299_249.jpg?v=1777214423650" },
+  { id:20, name:"Ariel ₹10 Powder",                brand:"Ariel",         price:97.14,  unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0U4RjRGRCIvPjxyZWN0IHg9IjU1IiB5PSI0MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjEyMCIgcng9IjEwIiBmaWxsPSIjMTU2NUMwIi8+PHJlY3QgeD0iNTUiIHk9IjQwIiB3aWR0aD0iOTAiIGhlaWdodD0iMzUiIHJ4PSIxMCIgZmlsbD0iIzBENDdBMSIvPjx0ZXh0IHg9IjEwMCIgeT0iNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1mYW1pbHk9IkFyaWFsIj5BUklFTDwvdGV4dD48cmVjdCB4PSI2NSIgeT0iODUiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MCIgcng9IjQiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjE1Ii8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTE1IiByPSIyMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMiIvPjx0ZXh0IHg9IjEwMCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPldBU0hJTkc8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSIxMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UE9XREVSPC90ZXh0PjxyZWN0IHg9IjYyIiB5PSIxNTAiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiMxOTc2RDIiLz48dGV4dCB4PSIxMDAiIHk9IjE2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuMTAgU2FjaGV0PC90ZXh0Pjwvc3ZnPg==" },
+  { id:21, name:"Asuran Soap B&W ₹10",             brand:"Asuran",        price:7.50,   unit:"Box",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.25415a78b85566d0/17f505ec791d._254_131.jpg?v=1777217502841" },
+  { id:22, name:"Campco 5Rs Chocolate Bar",         brand:"Campco",        price:83.80,  unit:"Pack", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.3211d0a1be4d36d0/17f505ec791d._321_132.jpg?v=1776340581466" },
+  { id:23, name:"Campco Milky ₹100 Eclairs 3.6gm", brand:"Campco",        price:71.40,  unit:"Pack", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.32019465a0d6c277/17f505ec791d._320_136.jpg?v=1776340633919" },
+  { id:24, name:"Campco Milky Cream ₹5 12gm",       brand:"Campco",        price:176.20, unit:"Box",  img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.322330e29d148828/17f505ec791d._322_135.jpg?v=1776340633918" },
+  { id:25, name:"Campco Eclairs 3.8gm ₹50 Pouch",  brand:"Campco",        price:35.20,  unit:"Pack", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.319454bbf3f5ad1f/17f505ec791d._319_134.jpg?v=1776340607317" },
+  { id:26, name:"Comfort ₹4 Black Colour",          brand:"Comfort",       price:37,     unit:"Strip", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.271b38e19af5e7b8/17f505ec791d._271_137.jpg?v=1776340709606" },
+  { id:27, name:"Darling ₹5 Lemon Pickle",          brand:"Darling",       price:35,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRkRFNyIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI5MCIgcng9IjQwIiByeT0iNTAiIGZpbGw9IiNGREQ4MzUiLz48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iOTAiIHJ4PSIzNSIgcnk9IjQ0IiBmaWxsPSIjRkZFRTU4Ii8+PGNpcmNsZSBjeD0iODUiIGN5PSI3NSIgcj0iOCIgZmlsbD0iI0Y5QTgyNSIgb3BhY2l0eT0iMC42Ii8+PHBhdGggZD0iTTEwMCA0NSBRMTEwIDMwIDEwNSAyMCBROTUgMjggMTAwIDQ1IiBmaWxsPSIjNENBRjUwIi8+PHJlY3QgeD0iNjAiIHk9IjE0OCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iI0Y1N0YxNyIvPjx0ZXh0IHg9IjEwMCIgeT0iMTU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIj5EQVJMSU5HPC90ZXh0Pjx0ZXh0IHg9IjEwMCIgeT0iMTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI4IiBmb250LWZhbWlseT0iQXJpYWwiPkxlbW9uIFBpY2tsZTwvdGV4dD48L3N2Zz4=" },
+  { id:28, name:"Darling ASF Powder 3gm ₹2",        brand:"Darling masala",price:19.05,  unit:"Dozen", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.404165c00c568bc7/17f505ec791d._404_254.jpg?v=1777217310303" },
+  { id:29, name:"Darling Biryani Masala (₹15)",     brand:"Darling masala",price:100,    unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRjhFMSIvPjxyZWN0IHg9IjUwIiB5PSI1MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMTAiIHJ4PSI4IiBmaWxsPSIjRkY4RjAwIi8+PHJlY3QgeD0iNTAiIHk9IjUwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iI0U2NTEwMCIvPjx0ZXh0IHg9IjEwMCIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1mYW1pbHk9IkFyaWFsIj5EQVJMSU5HPC90ZXh0Pjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPkJJUllBTkk8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSIxMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+TUFTQUxBPC90ZXh0PjxjaXJjbGUgY3g9Ijc1IiBjeT0iMTM1IiByPSI4IiBmaWxsPSIjRkZENTRGIi8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTMwIiByPSIxMCIgZmlsbD0iI0ZGNkYwMCIvPjxjaXJjbGUgY3g9IjEyNSIgY3k9IjEzNSIgcj0iOCIgZmlsbD0iI0ZGRDU0RiIvPjxyZWN0IHg9IjYwIiB5PSIxNTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiNCRjM2MEMiLz48dGV4dCB4PSIxMDAiIHk9IjE2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy4xNSBTYWNoZXQ8L3RleHQ+PC9zdmc+" },
+  { id:30, name:"Darling Chilli Powder (₹10)",       brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRjNFMCIvPjxyZWN0IHg9IjU1IiB5PSI0NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiNDNjI4MjgiLz48cmVjdCB4PSI1NSIgeT0iNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOCIgcng9IjgiIGZpbGw9IiNCNzFDMUMiLz48dGV4dCB4PSIxMDAiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+REFSTElORzwvdGV4dD48cGF0aCBkPSJNNzUgOTAgUTEwMCA3MCAxMjUgOTAgUTExNSAxMjAgMTAwIDEyNSBRODUgMTIwIDc1IDkwIiBmaWxsPSIjRkY1MjUyIi8+PHRleHQgeD0iMTAwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+Q0hJTExJPC90ZXh0Pjx0ZXh0IHg9IjEwMCIgeT0iMTIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPlBPV0RFUjwvdGV4dD48cmVjdCB4PSI2MiIgeT0iMTQ4IiB3aWR0aD0iNzYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjN0IxRkEyIi8+PHRleHQgeD0iMTAwIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuMTAgU2FjaGV0PC90ZXh0Pjwvc3ZnPg==" },
+  { id:31, name:"Darling Chilli Powder 500gm",       brand:"Darling masala",price:114.29, unit:"Pcs",  img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRjNFMCIvPjxyZWN0IHg9IjQ1IiB5PSIzNSIgd2lkdGg9IjExMCIgaGVpZ2h0PSIxMzAiIHJ4PSIxMCIgZmlsbD0iI0QzMkYyRiIvPjxyZWN0IHg9IjQ1IiB5PSIzNSIgd2lkdGg9IjExMCIgaGVpZ2h0PSIzMiIgcng9IjEwIiBmaWxsPSIjQjcxQzFDIi8+PHRleHQgeD0iMTAwIiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPkRBUkxJTkc8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCI+Q0hJTExJIFBPV0RFUjwvdGV4dD48cmVjdCB4PSI2NSIgeT0iMTA4IiB3aWR0aD0iNzAiIGhlaWdodD0iMTgiIHJ4PSI0IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iMTAwIiB5PSIxMjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1mYW1pbHk9IkFyaWFsIj41MDAgZ208L3RleHQ+PHJlY3QgeD0iNTUiIHk9IjE0OCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iIzdCMUZBMiIvPjx0ZXh0IHg9IjEwMCIgeT0iMTYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPlJzLjExNCBwZXIgUGNzPC90ZXh0Pjwvc3ZnPg==" },
+  { id:32, name:"Darling Coriander Powder (₹10)",    brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0YxRjhFOSIvPjxyZWN0IHg9IjU1IiB5PSI0NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiMyRTdEMzIiLz48cmVjdCB4PSI1NSIgeT0iNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOCIgcng9IjgiIGZpbGw9IiMxQjVFMjAiLz48dGV4dCB4PSIxMDAiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+REFSTElORzwvdGV4dD48Y2lyY2xlIGN4PSI4MCIgY3k9IjEwNSIgcj0iMTQiIGZpbGw9IiM4MUM3ODQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSI5OCIgcj0iMTYiIGZpbGw9IiM2NkJCNkEiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDUiIHI9IjE0IiBmaWxsPSIjODFDNzg0Ii8+PHRleHQgeD0iMTAwIiB5PSIxMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+Q09SSUFOREVSPC90ZXh0Pjx0ZXh0IHg9IjEwMCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPlBPV0RFUjwvdGV4dD48cmVjdCB4PSI2MiIgeT0iMTQ4IiB3aWR0aD0iNzYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjNTU4QjJGIi8+PHRleHQgeD0iMTAwIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuMTAgU2FjaGV0PC90ZXh0Pjwvc3ZnPg==" },
+  { id:33, name:"Darling Coriander 500gm",           brand:"Darling masala",price:105,    unit:"Pcs",  img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0YxRjhFOSIvPjxyZWN0IHg9IjQ1IiB5PSIzNSIgd2lkdGg9IjExMCIgaGVpZ2h0PSIxMzAiIHJ4PSIxMCIgZmlsbD0iIzM4OEUzQyIvPjxyZWN0IHg9IjQ1IiB5PSIzNSIgd2lkdGg9IjExMCIgaGVpZ2h0PSIzMiIgcng9IjEwIiBmaWxsPSIjMUI1RTIwIi8+PHRleHQgeD0iMTAwIiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPkRBUkxJTkc8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCI+Q09SSUFOREVSPC90ZXh0Pjx0ZXh0IHg9IjEwMCIgeT0iMTA0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC1mYW1pbHk9IkFyaWFsIj5QT1dERVI8L3RleHQ+PHJlY3QgeD0iNjUiIHk9IjExNSIgd2lkdGg9IjcwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMiIvPjx0ZXh0IHg9IjEwMCIgeT0iMTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+NTAwIGdtPC90ZXh0PjxyZWN0IHg9IjU1IiB5PSIxNDgiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyMCIgcng9IjQiIGZpbGw9IiM1NThCMkYiLz48dGV4dCB4PSIxMDAiIHk9IjE2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy4xMDUgcGVyIFBjczwvdGV4dD48L3N2Zz4=" },
+  { id:34, name:"Darling Cumin Powder (₹10)",        brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRjhFMSIvPjxyZWN0IHg9IjU1IiB5PSI0NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiM3OTU1NDgiLz48cmVjdCB4PSI1NSIgeT0iNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOCIgcng9IjgiIGZpbGw9IiM0RTM0MkUiLz48dGV4dCB4PSIxMDAiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+REFSTElORzwvdGV4dD48ZWxsaXBzZSBjeD0iODUiIGN5PSIxMDUiIHJ4PSIxMiIgcnk9IjE2IiBmaWxsPSIjQTE4ODdGIi8+PGVsbGlwc2UgY3g9IjEwNSIgY3k9IjEwMCIgcng9IjEyIiByeT0iMTYiIGZpbGw9IiNCQ0FBQTQiLz48ZWxsaXBzZSBjeD0iMTIyIiBjeT0iMTA4IiByeD0iMTAiIHJ5PSIxNCIgZmlsbD0iI0ExODg3RiIvPjx0ZXh0IHg9IjEwMCIgeT0iMTMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPkNVTUlOIFBPV0RFUjwvdGV4dD48cmVjdCB4PSI2MiIgeT0iMTQ4IiB3aWR0aD0iNzYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjNkQ0QzQxIi8+PHRleHQgeD0iMTAwIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuMTAgU2FjaGV0PC90ZXh0Pjwvc3ZnPg==" },
+  { id:35, name:"Darling Curry Masala (₹10)",        brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRjNFMCIvPjxyZWN0IHg9IjU1IiB5PSI0NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiNFNjUxMDAiLz48cmVjdCB4PSI1NSIgeT0iNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOCIgcng9IjgiIGZpbGw9IiNCRjM2MEMiLz48dGV4dCB4PSIxMDAiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+REFSTElORzwvdGV4dD48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDUiIHI9IjI1IiBmaWxsPSIjRkY4QTY1Ii8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTA1IiByPSIxNiIgZmlsbD0iI0ZGNzA0MyIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI4IiBmb250LWZhbWlseT0iQXJpYWwiPkNVUlJZPC90ZXh0Pjx0ZXh0IHg9IjEwMCIgeT0iMTEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI4IiBmb250LWZhbWlseT0iQXJpYWwiPk1BU0FMQTwvdGV4dD48cmVjdCB4PSI2MiIgeT0iMTQ4IiB3aWR0aD0iNzYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjRTY0QTE5Ii8+PHRleHQgeD0iMTAwIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuMTAgU2FjaGV0PC90ZXh0Pjwvc3ZnPg==" },
+  { id:36, name:"Darling Garam Masala (₹10)",        brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0VGRUJFOSIvPjxyZWN0IHg9IjU1IiB5PSI0NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiM0RTM0MkUiLz48cmVjdCB4PSI1NSIgeT0iNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOCIgcng9IjgiIGZpbGw9IiMzRTI3MjMiLz48dGV4dCB4PSIxMDAiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+REFSTElORzwvdGV4dD48Y2lyY2xlIGN4PSI4MCIgY3k9IjEwMCIgcj0iMTAiIGZpbGw9IiM3OTU1NDgiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSI5MyIgcj0iMTIiIGZpbGw9IiM4RDZFNjMiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDAiIHI9IjEwIiBmaWxsPSIjNzk1NTQ4Ii8+PGNpcmNsZSBjeD0iOTAiIGN5PSIxMTUiIHI9IjkiIGZpbGw9IiM2RDRDNDEiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSIxMTUiIHI9IjkiIGZpbGw9IiM2RDRDNDEiLz48dGV4dCB4PSIxMDAiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0Q3Q0NDOCIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPkdBUkFNIE1BU0FMQTwvdGV4dD48cmVjdCB4PSI2MiIgeT0iMTQ4IiB3aWR0aD0iNzYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjNUQ0MDM3Ii8+PHRleHQgeD0iMTAwIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuMTAgU2FjaGV0PC90ZXh0Pjwvc3ZnPg==" },
+  { id:37, name:"Darling Fish Curry Masala (₹10)",   brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0UzRjJGRCIvPjxyZWN0IHg9IjUwIiB5PSI0MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjMDI3N0JEIi8+PHJlY3QgeD0iNTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI4IiByeD0iOCIgZmlsbD0iIzAxNTc5QiIvPjx0ZXh0IHg9IjEwMCIgeT0iNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1mYW1pbHk9IkFyaWFsIj5EQVJMSU5HPC90ZXh0PjxwYXRoIGQ9Ik02OCAxMDUgUTkwIDgwIDExMiA4OCBRMTMyIDkyIDEzMiAxMDcgUTEzMiAxMjIgMTEyIDEyMCBROTAgMTI3IDY4IDExNyBaIiBmaWxsPSIjNjRCNUY2Ii8+PGNpcmNsZSBjeD0iODUiIGN5PSI5OCIgcj0iNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI4IiBmb250LWZhbWlseT0iQXJpYWwiPkZJU0ggQ1VSUlk8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSIxNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjgiIGZvbnQtZmFtaWx5PSJBcmlhbCI+TUFTQUxBPC90ZXh0PjxyZWN0IHg9IjYwIiB5PSIxNTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiMwMjg4RDEiLz48dGV4dCB4PSIxMDAiIHk9IjE2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy4xMCBTYWNoZXQ8L3RleHQ+PC9zdmc+" },
+  { id:38, name:"Darling Fish Fry Masala (₹10)",     brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZCRTlFNyIvPjxyZWN0IHg9IjUwIiB5PSI0MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjQkYzNjBDIi8+PHJlY3QgeD0iNTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI4IiByeD0iOCIgZmlsbD0iIzg3MDAwMCIvPjx0ZXh0IHg9IjEwMCIgeT0iNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1mYW1pbHk9IkFyaWFsIj5EQVJMSU5HPC90ZXh0PjxwYXRoIGQ9Ik02OCAxMDUgUTg4IDgyIDExMiA4OCBRMTMyIDkyIDEzMiAxMDcgUTEzMiAxMjIgMTEyIDEyMCBRODggMTI3IDY4IDExNyBaIiBmaWxsPSIjRkY4QTY1Ii8+PGNpcmNsZSBjeD0iODMiIGN5PSIxMDEiIHI9IjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQiLz48dGV4dCB4PSIxMDAiIHk9IjEzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOCIgZm9udC1mYW1pbHk9IkFyaWFsIj5GSVNIIEZSWTwvdGV4dD48dGV4dCB4PSIxMDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOCIgZm9udC1mYW1pbHk9IkFyaWFsIj5NQVNBTEE8L3RleHQ+PHJlY3QgeD0iNjAiIHk9IjE1MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjE2IiByeD0iNCIgZmlsbD0iI0Q4NDMxNSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPlJzLjEwIFNhY2hldDwvdGV4dD48L3N2Zz4=" },
+  { id:39, name:"Darling Egg Curry Masala (₹10)",    brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRkRFNyIvPjxyZWN0IHg9IjUwIiB5PSI0MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjRjU3RjE3Ii8+PHJlY3QgeD0iNTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI4IiByeD0iOCIgZmlsbD0iI0U2NTEwMCIvPjx0ZXh0IHg9IjEwMCIgeT0iNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1mYW1pbHk9IkFyaWFsIj5EQVJMSU5HPC90ZXh0PjxlbGxpcHNlIGN4PSIxMDAiIGN5PSIxMDUiIHJ4PSIyMiIgcnk9IjE4IiBmaWxsPSIjRkZGMTc2Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEwMiIgcng9IjE4IiByeT0iMTQiIGZpbGw9IiNGRkVFNTgiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjYiIGZpbGw9IiNGRjhGMDAiLz48dGV4dCB4PSIxMDAiIHk9IjEzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOCIgZm9udC1mYW1pbHk9IkFyaWFsIj5FR0cgQ1VSUlk8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSIxNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjgiIGZvbnQtZmFtaWx5PSJBcmlhbCI+TUFTQUxBPC90ZXh0PjxyZWN0IHg9IjYwIiB5PSIxNTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiNFRjZDMDAiLz48dGV4dCB4PSIxMDAiIHk9IjE2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy4xMCBTYWNoZXQ8L3RleHQ+PC9zdmc+" },
+  { id:40, name:"Darling Garlic Paste (₹5)",         brand:"Darling",       price:35,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZBRkFGQSIvPjxyZWN0IHg9IjU1IiB5PSI0NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiNGNUY1RjUiIHN0cm9rZT0iI0UwRTBFMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNTUiIHk9IjQ1IiB3aWR0aD0iOTAiIGhlaWdodD0iMjgiIHJ4PSI4IiBmaWxsPSIjMzc0NzRGIi8+PHRleHQgeD0iMTAwIiB5PSI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPkRBUkxJTkc8L3RleHQ+PGNpcmNsZSBjeD0iODgiIGN5PSIxMDAiIHI9IjE0IiBmaWxsPSIjRTBFMEUwIi8+PGNpcmNsZSBjeD0iODgiIGN5PSIxMDAiIHI9IjEwIiBmaWxsPSIjQkRCREJEIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMTAwIiByPSIxNCIgZmlsbD0iI0UwRTBFMCIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjEwMCIgcj0iMTAiIGZpbGw9IiNCREJEQkQiLz48dGV4dCB4PSIxMDAiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzU0NkU3QSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPkdBUkxJQyBQQVNURTwvdGV4dD48cmVjdCB4PSI2MiIgeT0iMTQ1IiB3aWR0aD0iNzYiIGhlaWdodD0iMTgiIHJ4PSI0IiBmaWxsPSIjNDU1QTY0Ii8+PHRleHQgeD0iMTAwIiB5PSIxNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuNSBTYWNoZXQ8L3RleHQ+PC9zdmc+" },
+  { id:41, name:"Darling Ginger Garlic Paste (₹5)", brand:"Darling",       price:35,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRjlDNCIvPjxyZWN0IHg9IjUwIiB5PSI0MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjAiIHJ4PSI4IiBmaWxsPSIjNTU4QjJGIi8+PHJlY3QgeD0iNTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI4IiByeD0iOCIgZmlsbD0iIzMzNjkxRSIvPjx0ZXh0IHg9IjEwMCIgeT0iNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1mYW1pbHk9IkFyaWFsIj5EQVJMSU5HPC90ZXh0PjxyZWN0IHg9IjcyIiB5PSI3OCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjM4IiByeD0iNCIgZmlsbD0iIzhCQzM0QSIvPjxjaXJjbGUgY3g9IjgxIiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNBRUQ1ODEiLz48Y2lyY2xlIGN4PSI5NSIgY3k9IjEwMCIgcj0iMTQiIGZpbGw9IiNENEUxNTciLz48Y2lyY2xlIGN4PSI5NSIgY3k9IjEwMCIgcj0iMTAiIGZpbGw9IiNDNkQwMEEiLz48Y2lyY2xlIGN4PSIxMTYiIGN5PSIxMDAiIHI9IjEyIiBmaWxsPSIjRTBFMEUwIi8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iMTAwIiByPSI4IiBmaWxsPSIjQkRCREJEIi8+PHRleHQgeD0iMTAwIiB5PSIxMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjcuNSIgZm9udC1mYW1pbHk9IkFyaWFsIj5HSU5HRVIgR0FSTElDPC90ZXh0Pjx0ZXh0IHg9IjEwMCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI4IiBmb250LWZhbWlseT0iQXJpYWwiPlBBU1RFPC90ZXh0PjxyZWN0IHg9IjYwIiB5PSIxNTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiM2ODlGMzgiLz48dGV4dCB4PSIxMDAiIHk9IjE2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy41IFNhY2hldDwvdGV4dD48L3N2Zz4=" },
+  { id:42, name:"Darling Idly Chilli Powder (₹10)",  brand:"Darling masala",price:65,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRjhFMSIvPjxyZWN0IHg9IjU1IiB5PSI0NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiNEODQzMTUiLz48cmVjdCB4PSI1NSIgeT0iNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOCIgcng9IjgiIGZpbGw9IiNCRjM2MEMiLz48dGV4dCB4PSIxMDAiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+REFSTElORzwvdGV4dD48cmVjdCB4PSI2OCIgeT0iODAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkNDQkMiLz48cmVjdCB4PSI3MiIgeT0iODQiIHdpZHRoPSI1NiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9IndoaXRlIi8+PHRleHQgeD0iMTAwIiB5PSI5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0JGMzYwQyIgZm9udC1zaXplPSI4IiBmb250LWZhbWlseT0iQXJpYWwiPklETFk8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNCRjM2MEMiIGZvbnQtc2l6ZT0iOCIgZm9udC1mYW1pbHk9IkFyaWFsIj5DSElMTEk8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSIxMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjgiIGZvbnQtZmFtaWx5PSJBcmlhbCI+SURMWSBDSElMTEkgUFdEPC90ZXh0PjxyZWN0IHg9IjYyIiB5PSIxNDgiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiNCRjM2MEMiLz48dGV4dCB4PSIxMDAiIHk9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy4xMCBTYWNoZXQ8L3RleHQ+PC9zdmc+" },
+  { id:43, name:"MOBITE Chips Cornpuff ₹5",          brand:"MOBITE CHIPS",  price:45.71,  unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRkRFNyIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjUiIHJ4PSIxMCIgZmlsbD0iI0ZGNkYwMCIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjRTY1MTAwIi8+PHRleHQgeD0iMTAwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPk1PQklURTwvdGV4dD48Y2lyY2xlIGN4PSI4MCIgY3k9IjEwMCIgcj0iMTAiIGZpbGw9IiNGRkYxNzYiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSI5MCIgcj0iMTIiIGZpbGw9IiNGRkVFNTgiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDAiIHI9IjEwIiBmaWxsPSIjRkZGMTc2Ii8+PGNpcmNsZSBjeD0iOTAiIGN5PSIxMTUiIHI9IjgiIGZpbGw9IiNGRkQ1NEYiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSIxMTUiIHI9IjgiIGZpbGw9IiNGRkQ1NEYiLz48dGV4dCB4PSIxMDAiIHk9IjEzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5DT1JOUFVGRjwvdGV4dD48cmVjdCB4PSI2MCIgeT0iMTQ4IiB3aWR0aD0iODAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjRjQ1MTFFIi8+PHRleHQgeD0iMTAwIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuNSBQYWNrPC90ZXh0Pjwvc3ZnPg==" },
+  { id:44, name:"MOBITE Chips Noodles ₹5",           brand:"MOBITE CHIPS",  price:45.71,  unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZCRTlFNyIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjUiIHJ4PSIxMCIgZmlsbD0iI0M2MjgyOCIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjQjcxQzFDIi8+PHRleHQgeD0iMTAwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPk1PQklURTwvdGV4dD48cGF0aCBkPSJNNzAgOTUgUTgwIDg1IDkwIDkwIFExMDAgODUgMTEwIDkwIFExMjAgODUgMTMwIDkwIiBzdHJva2U9IiNGRjhBODAiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTcwIDEwNSBRODAgOTUgOTAgMTAwIFExMDAgOTUgMTEwIDEwMCBRMTIwIDk1IDEzMCAxMDAiIHN0cm9rZT0iI0ZGOEE4MCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNzAgMTE1IFE4MCAxMDUgOTAgMTEwIFExMDAgMTA1IDExMCAxMTAgUTEyMCAxMDUgMTMwIDExMCIgc3Ryb2tlPSIjRkY4QTgwIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjx0ZXh0IHg9IjEwMCIgeT0iMTM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPk5PT0RMRSBDSElQUzwvdGV4dD48cmVjdCB4PSI2MCIgeT0iMTQ4IiB3aWR0aD0iODAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjRDMyRjJGIi8+PHRleHQgeD0iMTAwIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuNSBQYWNrPC90ZXh0Pjwvc3ZnPg==" },
+  { id:45, name:"MOBITE Chips Popcorn ₹5",           brand:"MOBITE CHIPS",  price:48,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0ZGRkRFNyIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjUiIHJ4PSIxMCIgZmlsbD0iI0ZGOEYwMCIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjRkY2RjAwIi8+PHRleHQgeD0iMTAwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPk1PQklURTwvdGV4dD48ZWxsaXBzZSBjeD0iODgiIGN5PSI5OCIgcng9IjEwIiByeT0iMTQiIGZpbGw9IiNGRkYxNzYiLz48ZWxsaXBzZSBjeD0iMTEyIiBjeT0iOTgiIHJ4PSIxMCIgcnk9IjE0IiBmaWxsPSIjRkZGMTc2Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjkwIiByeD0iMTAiIHJ5PSIxNCIgZmlsbD0iI0ZGRUU1OCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iMTE1IiByPSI2IiBmaWxsPSIjRkZGMTc2Ii8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTE4IiByPSI2IiBmaWxsPSIjRkZFRTU4Ii8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTE1IiByPSI2IiBmaWxsPSIjRkZGMTc2Ii8+PHRleHQgeD0iMTAwIiB5PSIxMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UE9QQ09STjwvdGV4dD48cmVjdCB4PSI2MCIgeT0iMTQ4IiB3aWR0aD0iODAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjRUY2QzAwIi8+PHRleHQgeD0iMTAwIiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJBcmlhbCI+UnMuNSBQYWNrPC90ZXh0Pjwvc3ZnPg==" },
+  { id:46, name:"MOBITE Chips Rings ₹5",             brand:"MOBITE CHIPS",  price:48,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0U4RjVFOSIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjUiIHJ4PSIxMCIgZmlsbD0iIzJFN0QzMiIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjMUI1RTIwIi8+PHRleHQgeD0iMTAwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPk1PQklURTwvdGV4dD48Y2lyY2xlIGN4PSI3OCIgY3k9IjEwMCIgcj0iMTYiIGZpbGw9IiNBNUQ2QTciIHN0cm9rZT0iIzY2QkI2QSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNzgiIGN5PSIxMDAiIHI9IjgiIGZpbGw9IiM2NkJCNkEiLz48Y2lyY2xlIGN4PSIxMTIiIGN5PSIxMDAiIHI9IjE2IiBmaWxsPSIjQTVENkE3IiBzdHJva2U9IiM2NkJCNkEiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjEwMCIgcj0iOCIgZmlsbD0iIzY2QkI2QSIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTE4IiByPSIxNCIgZmlsbD0iI0E1RDZBNyIgc3Ryb2tlPSIjNjZCQjZBIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI5NSIgY3k9IjExOCIgcj0iNyIgZmlsbD0iIzY2QkI2QSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPlJJTkcgQ0hJUFM8L3RleHQ+PHJlY3QgeD0iNjAiIHk9IjE1MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjE2IiByeD0iNSIgZmlsbD0iIzM4OEUzQyIvPjx0ZXh0IHg9IjEwMCIgeT0iMTYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI5IiBmb250LWZhbWlseT0iQXJpYWwiPlJzLjUgUGFjazwvdGV4dD48L3N2Zz4=" },
+  { id:47, name:"MOBITE Chips Wave ₹5",              brand:"MOBITE CHIPS",  price:48,     unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0UzRjJGRCIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjUiIHJ4PSIxMCIgZmlsbD0iIzE1NjVDMCIvPjxyZWN0IHg9IjUwIiB5PSIzNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjMEQ0N0ExIi8+PHRleHQgeD0iMTAwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPk1PQklURTwvdGV4dD48cGF0aCBkPSJNNjggOTAgUTc4IDgyIDg4IDkwIFE5OCA5OCAxMDggOTAgUTExOCA4MiAxMzAgOTAiIHN0cm9rZT0iIzkwQ0FGOSIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjggMTA1IFE3OCA5NyA4OCAxMDUgUTk4IDExMyAxMDggMTA1IFExMTggOTcgMTMwIDEwNSIgc3Ryb2tlPSIjNjRCNUY2IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik02OCAxMjAgUTc4IDExMiA4OCAxMjAgUTk4IDEyOCAxMDggMTIwIFExMTggMTEyIDEzMCAxMjAiIHN0cm9rZT0iIzkwQ0FGOSIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSIxMDAiIHk9IjE0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5XQVZFIENISVBTPC90ZXh0PjxyZWN0IHg9IjYwIiB5PSIxNTAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxNiIgcng9IjUiIGZpbGw9IiMxOTc2RDIiLz48dGV4dCB4PSIxMDAiIHk9IjE2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy41IFBhY2s8L3RleHQ+PC9zdmc+" },
+  { id:48, name:"Campco Camphor ₹5",                brand:"Campco",        price:70,     unit:"Pcs",  img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0YzRTVGNSIvPjxyZWN0IHg9IjU1IiB5PSI0MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjEyMCIgcng9IjgiIGZpbGw9IiM3QjFGQTIiLz48cmVjdCB4PSI1NSIgeT0iNDAiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOCIgcng9IjgiIGZpbGw9IiM0QTE0OEMiLz48dGV4dCB4PSIxMDAiIHk9IjU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJBcmlhbCI+Q0FNUENPPC90ZXh0PjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwOCIgcj0iMjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDgiIHI9IjE4IiBmaWxsPSIjRTFCRUU3Ii8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTA4IiByPSIxMCIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIxMDAiIHk9IjEzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5DQU1QSE9SPC90ZXh0PjxyZWN0IHg9IjYyIiB5PSIxNDgiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiM2QTFCOUEiLz48dGV4dCB4PSIxMDAiIHk9IjE2MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy41IHBlciBQY3M8L3RleHQ+PC9zdmc+" },
+  { id:49, name:"Colour Sambirani Jar",              brand:"KS Agarpatthi", price:120,    unit:"Bottle", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0VGRUJFOSIvPjxyZWN0IHg9IjY4IiB5PSI1NSIgd2lkdGg9IjY0IiBoZWlnaHQ9IjkwIiByeD0iOCIgZmlsbD0iIzc5NTU0OCIvPjxyZWN0IHg9IjY0IiB5PSI0OCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjIwIiByeD0iNiIgZmlsbD0iIzVENDAzNyIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI1MCIgcng9IjM2IiByeT0iMTAiIGZpbGw9IiM2RDRDNDEiLz48cmVjdCB4PSI3MiIgeT0iNjgiIHdpZHRoPSI1NiIgaGVpZ2h0PSI3MCIgcng9IjQiIGZpbGw9IiM4RDZFNjMiLz48cmVjdCB4PSI3NiIgeT0iNzIiIHdpZHRoPSI0OCIgaGVpZ2h0PSI2MiIgcng9IjIiIGZpbGw9IiNBMTg4N0YiLz48cGF0aCBkPSJNODggOTAgUTEwMCA4MCAxMTIgOTAgUTExMCAxMTAgMTAwIDExNSBROTAgMTEwIDg4IDkwIiBmaWxsPSIjRkY4QTY1IiBvcGFjaXR5PSIwLjYiLz48cmVjdCB4PSI1MiIgeT0iMTUyIiB3aWR0aD0iOTYiIGhlaWdodD0iMjAiIHJ4PSI0IiBmaWxsPSIjNUQ0MDM3Ii8+PHRleHQgeD0iMTAwIiB5PSIxNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjgiIGZvbnQtZmFtaWx5PSJBcmlhbCI+U0FNQklSQU5JIEpBUiBScy4xMjA8L3RleHQ+PC9zdmc+" },
+  { id:50, name:"Bharath Sambirani 10gm",           brand:"KS Agarpatthi", price:190.48, unit:"Pcs",  img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0VGRUJFOSIvPjxyZWN0IHg9IjU1IiB5PSI0NSIgd2lkdGg9IjkwIiBoZWlnaHQ9IjExNSIgcng9IjgiIGZpbGw9IiM0RTM0MkUiLz48cmVjdCB4PSI1NSIgeT0iNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyOCIgcng9IjgiIGZpbGw9IiMzRTI3MjMiLz48dGV4dCB4PSIxMDAiIHk9IjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRkZDQzgwIiBmb250LXNpemU9IjkiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPkJIQVJBVEg8L3RleHQ+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTA1IiByPSIyNSIgZmlsbD0iIzc5NTU0OCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwNSIgcj0iMTgiIGZpbGw9IiM2RDRDNDEiLz48cGF0aCBkPSJNODUgOTUgUTEwMCA4NSAxMTUgOTUgUTExMiAxMTUgMTAwIDEyMCBRODggMTE1IDg1IDk1IiBmaWxsPSIjRkZDQzgwIiBvcGFjaXR5PSIwLjUiLz48cGF0aCBkPSJNOTUgODggTDEwMCA3OCBMMTA1IDg4IiBmaWxsPSIjRkY4QTY1IiBvcGFjaXR5PSIwLjciLz48dGV4dCB4PSIxMDAiIHk9IjE0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0ZGQ0M4MCIgZm9udC1zaXplPSI4IiBmb250LWZhbWlseT0iQXJpYWwiPlNBTUJJUkFOSSAxMGdtPC90ZXh0PjxyZWN0IHg9IjYyIiB5PSIxNTAiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiM1RDQwMzciLz48dGV4dCB4PSIxMDAiIHk9IjE2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy4xOTAgcGVyIFBjczwvdGV4dD48L3N2Zz4=" },
+  { id:51, name:"All Clear Shampoo ₹2",              brand:"Clinic All Clear",price:27.43, unit:"Strip", img:"data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0UzRjJGRCIvPjxyZWN0IHg9IjYwIiB5PSI0MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjExNSIgcng9IjEwIiBmaWxsPSIjMTk3NkQyIi8+PHJlY3QgeD0iNjAiIHk9IjQwIiB3aWR0aD0iODAiIGhlaWdodD0iMzAiIHJ4PSIxMCIgZmlsbD0iIzBENDdBMSIvPjx0ZXh0IHg9IjEwMCIgeT0iNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjkiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPkFMTCBDTEVBUjwvdGV4dD48cmVjdCB4PSI2NSIgeT0iNzUiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2NSIgcng9IjQiIGZpbGw9IiMxNTY1QzAiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDgiIHI9IjIyIiBmaWxsPSIjNDJBNUY1IiBvcGFjaXR5PSIwLjYiLz48cGF0aCBkPSJNODYgMTAyIEw5NCAxMTAgTDExNCA5MCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSIxMDAiIHk9IjE0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iNy41IiBmb250LWZhbWlseT0iQXJpYWwiPkFOVEktREFORFJVRkY8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSIxNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjgiIGZvbnQtZmFtaWx5PSJBcmlhbCI+U0hBTVBPTyBScy4yPC90ZXh0PjxyZWN0IHg9IjYyIiB5PSIxNjIiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxNSIgcng9IjQiIGZpbGw9IiMwMjg4RDEiLz48dGV4dCB4PSIxMDAiIHk9IjE3MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iOSIgZm9udC1mYW1pbHk9IkFyaWFsIj5Scy4yIFNhY2hldDwvdGV4dD48L3N2Zz4=" },
+  { id:52, name:"Anchor BI Level ₹25 Brush",        brand:"Anchor",        price:85.71,  unit:"Roll", img:"https://vyapar-catalog.vypcdn.in/17f505ec791d./17f505ec791d.4267b41aaab9eb10/17f505ec791d._426_257.jpg?v=1777354838462" },
+];
+
+// ── STATE ──
+let cart = {};
+let activeBrand = "All";
+let visibleCount = 20;
+let filteredProducts = [...products];
+
+// ── BRANDS ──
+function getBrands() {
+  const brands = ["All", ...new Set(products.map(p => p.brand).sort())];
+  return brands;
+}
+
+function renderBrands() {
+  const list = document.getElementById("brandList");
+  list.innerHTML = getBrands().map(b =>
+    `<div class="brand-item ${b === activeBrand ? 'active' : ''}" onclick="selectBrand('${b}')">
+      <div class="brand-dot"></div>${b}
+    </div>`
+  ).join('');
+}
+
+function selectBrand(brand) {
+  activeBrand = brand;
+  visibleCount = 20;
+  applyFilters();
+  renderBrands();
+}
+
+// ── FILTER ──
+function filterProducts() {
+  visibleCount = 20;
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById("searchInput").value.toLowerCase();
+  filteredProducts = products.filter(p => {
+    const matchBrand = activeBrand === "All" || p.brand === activeBrand;
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q);
+    return matchBrand && matchSearch;
+  });
+  renderProducts();
+}
+
+// ── RENDER PRODUCTS ──
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const count = document.getElementById("productCount");
+  const visible = filteredProducts.slice(0, visibleCount);
+
+  count.textContent = `${filteredProducts.length} products`;
+
+  grid.innerHTML = visible.map(p => {
+    const inCart = cart[p.id];
+    const cached = aiCache[p.id];
+    let imgHtml;
+    if (p.img) {
+      imgHtml = `<div class="product-img-wrap"><img src="${p.img}" alt="${p.name}" onerror="this.parentElement.innerHTML='<div class=ai-loading><div class=spinner></div><small>Generating…</small></div>';scheduleAI(${p.id})"></div>`;
+    } else if (cached) {
+      imgHtml = `<div class="product-img-wrap"><img src="${cached}" alt="${p.name}"><span class="ai-badge">✨ AI</span></div>`;
+    } else {
+      imgHtml = `<div class="product-img-wrap"><div class="ai-loading"><div class="spinner"></div><small>Generating image…</small></div></div>`;
+    }
+    return `
+      <div class="product-card" data-pid="${p.id}">
+        ${imgHtml}
+        <div class="product-info">
+          <div class="product-brand">${p.brand}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-meta">
+            <div>
+              <div class="product-price">₹${p.price % 1 === 0 ? p.price : p.price.toFixed(2)}</div>
+              <div class="product-unit">per ${p.unit}</div>
+            </div>
+            <button class="add-btn ${inCart ? 'added' : ''}" onclick="addToCart(${p.id})">
+              ${inCart ? `✓ (${inCart})` : 'Add'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Observe new cards needing AI images
+  grid.querySelectorAll('[data-pid]').forEach(card => {
+    const id = parseInt(card.dataset.pid);
+    const p = products.find(x => x.id === id);
+    if (p && !p.img && !aiCache[id]) aiObserver.observe(card);
+  });
+
+  document.getElementById("loadMoreWrap").style.display =
+    filteredProducts.length > visibleCount ? 'block' : 'none';
+}
+
+function loadMore() {
+  visibleCount += 16;
+  renderProducts();
+}
+
+// ── CART ──
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  renderProducts();
+}
+
+function changeQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  updateCartUI();
+  renderProducts();
+  renderCartDrawer();
+}
+
+function updateCartUI() {
+  const total = Object.values(cart).reduce((s, q) => s + q, 0);
+  const count = document.getElementById("cartCount");
+  count.textContent = total;
+  count.style.display = total > 0 ? 'flex' : 'none';
+}
+
+function renderCartDrawer() {
+  const container = document.getElementById("cartItems");
+  const keys = Object.keys(cart);
+  if (!keys.length) {
+    container.innerHTML = `<div class="cart-empty">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      <p>Your cart is empty.<br>Add products to place an order!</p>
+    </div>`;
+    document.getElementById("cartTotal").textContent = "₹0";
+    return;
+  }
+
+  let total = 0;
+  let lines = keys.map(id => {
+    const p = products.find(x => x.id == id);
+    const qty = cart[id];
+    const subtotal = p.price * qty;
+    total += subtotal;
+    return `<div class="cart-item">
+      <div style="flex:1">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">₹${subtotal % 1 === 0 ? subtotal : subtotal.toFixed(2)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${id}, -1)">−</button>
+          <span class="qty-val">${qty}</span>
+          <button class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  container.innerHTML = lines.join('');
+  document.getElementById("cartTotal").textContent = `₹${total % 1 === 0 ? total : total.toFixed(2)}`;
+
+  // Build WhatsApp message
+  const msg = buildWhatsAppMsg(total);
+  document.getElementById("whatsappBtn").href = `https://wa.me/919791887691?text=${encodeURIComponent(msg)}`;
+}
+
+function buildWhatsAppMsg(total) {
+  const lines = Object.keys(cart).map(id => {
+    const p = products.find(x => x.id == id);
+    return `• ${p.name} × ${cart[id]} = ₹${(p.price * cart[id]).toFixed(2)}`;
+  });
+  return `Hello Thaanjiv Marketing! I'd like to place an order:\n\n${lines.join('\n')}\n\nTotal: ₹${total.toFixed(2)}\n\nPlease confirm availability. Thank you!`;
+}
+
+function openCart() {
+  renderCartDrawer();
+  document.getElementById("cartDrawer").classList.add("open");
+  document.getElementById("overlay").classList.add("open");
+}
+
+function closeCart() {
+  document.getElementById("cartDrawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("open");
+}
+
+// ── AI IMAGE ENGINE ──
+const aiCache = {};
+const aiPending = new Set();
+
+async function generateAiImage(p) {
+  if (aiCache[p.id] || aiPending.has(p.id)) return;
+  aiPending.add(p.id);
+  const prompt = `Create a simple clean SVG illustration (viewBox="0 0 200 200") for an Indian retail product: "${p.name}" by brand "${p.brand}". Use warm cream background (#FDF6EC). Draw simple bold recognizable shapes that represent this product visually. Good colors, clean design suitable for an e-commerce card. Return ONLY the SVG element, starting with <svg and ending with </svg>. No markdown, no explanation.`;
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = (data.content?.[0]?.text || '').trim();
+    const svgMatch = text.match(/<svg[\s\S]*<\/svg>/i);
+    if (svgMatch) {
+      const blob = new Blob([svgMatch[0]], { type: 'image/svg+xml' });
+      aiCache[p.id] = URL.createObjectURL(blob);
+      const wrap = document.querySelector(`[data-pid="${p.id}"] .product-img-wrap`);
+      if (wrap) {
+        wrap.innerHTML = `<img src="${aiCache[p.id]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;padding:10px">` +
+          `<span class="ai-badge">✨ AI</span>`;
+      }
+    }
+  } catch(e) {
+    aiPending.delete(p.id);
+  }
+}
+
+function scheduleAI(id) {
+  const p = products.find(x => x.id === id);
+  if (p) generateAiImage(p);
+}
+
+const aiObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = parseInt(e.target.dataset.pid);
+      const p = products.find(x => x.id === id);
+      if (p && !p.img && !aiCache[id]) generateAiImage(p);
+    }
+  });
+}, { rootMargin: '400px' });
+
+// ── INIT ──
+renderBrands();
+applyFilters();
+</script>
+</body>
+</html>
